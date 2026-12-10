@@ -41,10 +41,11 @@ def reply(content=""):
 
 
 def scoped_reply(*groups):
+    prd = DRAFT["prd"]
     data = {
-        key: DRAFT["prd"][key] for key in ("problem", "goals", "non_goals", "metrics")
+        "problem": prd["problem"], "goal": prd["goals"][0],
+        "policy_requirements": list(groups), "metric": prd["metrics"][0],
     }
-    data.update(policy_requirements=list(groups), assumptions=[], open_questions=[])
     return reply(json.dumps(data))
 
 

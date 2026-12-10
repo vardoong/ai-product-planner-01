@@ -9,8 +9,9 @@ import httpx
 from ollama import AsyncClient, Message, ResponseError
 
 from .planner import (
-    PROMPT_VERSION, SCOPED_DRAFT_VERSIONS, SCOPE_PROMPT_VERSION,
-    PlannerResult, ScopedDraft, generation_prompt,
+    COMPACT_PROMPT_VERSIONS, PROMPT_VERSION, SCOPED_DRAFT_VERSIONS, SCOPE_PROMPT_VERSION,
+    CompactScopedDraft, Metric, PlannerResult, ScopedDraft, ScopedRequirement,
+    comparison_prompt, generation_prompt,
 )
 from .policy_tools import TOOLS, PolicyBackend, run_tool
 from .refund_timing import UnconfirmedRefundTiming
@@ -247,7 +248,13 @@ async def generate_plan(
         required=run.required_policies,
     )
     scoped = bool(run.required_policies) and run.settings.prompt_version in SCOPED_DRAFT_VERSIONS
-    output_schema = ScopedDraft.model_json_schema() if scoped else PlannerResult.model_json_schema()
+    draft_type = CompactScopedDraft if run.settings.prompt_version in COMPACT_PROMPT_VERSIONS else ScopedDraft
+    if scoped and draft_type is CompactScopedDraft and len(sources) > 1:
+        await generate_comparison(client, run, sources, checkpoint)
+        return
+    output_schema = draft_type.model_json_schema() if scoped else PlannerResult.model_json_schema()
+    if scoped and draft_type is CompactScopedDraft:
+        output_schema = CompactScopedDraft.policy_schema(len(sources))
     messages = [{"role": "user", "content": prompt}]
     for attempt in range(2):
         if run.model_calls >= run.settings.max_model_calls:
@@ -265,7 +272,7 @@ async def generate_plan(
         content = (message.content or "").split("</think>", 1)[-1].strip()
         try:
             result = (
-                ScopedDraft.model_validate_json(content).assemble(sources)
+                draft_type.model_validate_json(content).assemble(sources)
                 if scoped else PlannerResult.model_validate_json(content)
             )
             result = result.with_refund_timing_question(run.request, sources)
@@ -275,10 +282,28 @@ async def generate_plan(
             run.validation_errors.append(str(error))
             if attempt == 0:
                 if isinstance(error, UnconfirmedRefundTiming):
+                    timing_correction = ""
+                    if scoped and draft_type is CompactScopedDraft:
+                        timing_correction = (
+                            "요청에 나온 시각은 이용 시작을 기준으로 한 예약 취소 시각입니다. "
+                            "환불이 즉시 완료된다거나 일정 시간 내에 지급된다고 쓰지 마세요. "
+                        )
                     messages = [{"role": "user", "content": (
                         f"{prompt}\n{error}\n"
+                        f"{timing_correction}"
                         "정책에 명시된 취소 시 환불 조건과 알림 내용으로 범위를 한정하여 "
                         "새 JSON 초안을 작성하세요. 다른 항목에 대한 확인 질문은 앱에서 추가합니다."
+                    )}]
+                    continue
+                if scoped and draft_type is CompactScopedDraft:
+                    groups = "; ".join(
+                        f"{index}번 묶음은 {source['title']}"
+                        for index, source in enumerate(sources, start=1)
+                    )
+                    messages = [{"role": "user", "content": (
+                        f"{prompt}\npolicy_requirements의 바깥 배열에는 정확히 {len(sources)}개 묶음을 "
+                        f"넣으세요. {groups}. 각 묶음은 해당 정책만 다루며 비워 둘 수 없습니다. "
+                        "필수 필드를 모두 포함한 짧은 JSON을 처음부터 작성하세요."
                     )}]
                     continue
                 messages = [
@@ -292,3 +317,79 @@ async def generate_plan(
         run.reason = "completed" if result.status == "draft" else "needs_clarification"
         return
     run.reason = "validation_error"
+
+
+async def generate_comparison(
+    client: AsyncClient, run: RunResult, sources: list[dict], checkpoint: Checkpoint | None,
+) -> None:
+    drafts = []
+    use_comparison_prompt = run.settings.prompt_version == PROMPT_VERSION
+    schema = ScopedRequirement.model_json_schema() if use_comparison_prompt else CompactScopedDraft.policy_schema(1)
+    for source in sources:
+        if use_comparison_prompt:
+            prompt = comparison_prompt(run.request, source)
+        else:
+            prompt = generation_prompt(
+                run.request, [source], prompt_version=run.settings.prompt_version, required=[source],
+            ) + (
+                "\n전체 요청을 위한 정책별 초안 중 하나를 작성합니다. 입력된 취소 주체의 경우만 "
+                "다루고, 이용 시작 시각과 실제 취소 시각을 구분하세요."
+            )
+        for attempt in range(2):
+            if run.model_calls >= run.settings.max_model_calls:
+                run.reason = "model_call_limit"
+                return
+            run.model_calls += 1
+            message = await model_message(
+                client, checkpoint, run, model=run.settings.model,
+                messages=[{"role": "user", "content": prompt}],
+                format=schema, think=False,
+                options={"temperature": 0, "num_predict": 1400},
+            )
+            try:
+                content = (message.content or "").split("</think>", 1)[-1].strip()
+                if use_comparison_prompt:
+                    requirement = ScopedRequirement.model_validate_json(content)
+                    draft = CompactScopedDraft(
+                        problem="취소 주체와 취소 조건에 따라 이용자가 받는 환불 안내가 달라진다.",
+                        goal="각 취소 상황에 적용되는 환불 결과를 이용자에게 정확히 안내한다.",
+                        policy_requirements=[[requirement]],
+                        metric=Metric(
+                            name="환불 안내 표시 정확도",
+                            measurement_method="정확한 환불 안내가 표시된 취소 건수를 전체 검증 대상 취소 건수로 나눈다.",
+                        ),
+                    )
+                else:
+                    draft = CompactScopedDraft.model_validate_json(content)
+                draft.assemble([source]).validate_evidence([source])
+            except ValueError as error:
+                run.validation_errors.append(str(error))
+                prompt += "\n두 필드 모두 한 문장으로 작성하세요." if use_comparison_prompt else (
+                    "\n해당 정책의 요구사항 묶음을 한 개만 포함하고 JSON을 짧게 작성하세요. "
+                    "환불 처리 기간은 정책에 명시된 경우에만 요구사항에 넣으세요."
+                )
+                if run.settings.prompt_version == PROMPT_VERSION and isinstance(error, UnconfirmedRefundTiming):
+                    prompt += (
+                        f" {error} 해당 항목에는 환불 여부 또는 전액 환불 안내의 표시만 쓰세요. "
+                        "지표의 분모는 해당 주체의 취소 건수, 분자는 올바른 결과를 표시한 건수로 두세요."
+                    )
+                continue
+            drafts.append(draft)
+            break
+        else:
+            run.reason = "validation_error"
+            return
+
+    result = ScopedDraft(
+        problem=" ".join(dict.fromkeys(draft.problem for draft in drafts)),
+        goals=list(dict.fromkeys(draft.goal for draft in drafts)),
+        non_goals=[],
+        policy_requirements=[draft.policy_requirements[0] for draft in drafts],
+        metrics=[drafts[0].metric] if use_comparison_prompt else [draft.metric for draft in drafts],
+        assumptions=[],
+        open_questions=list(dict.fromkeys(question for draft in drafts for question in draft.open_questions)),
+    ).assemble(sources).with_refund_timing_question(run.request, sources)
+    result.validate_evidence(sources)
+    result.validate_policy_scope(run.required_policies)
+    run.planner_result = result
+    run.reason = "completed"

@@ -1,0 +1,768 @@
+{
+  "started_at_utc": "2026-12-10T04:25:47+00:00",
+  "seconds": 104.899,
+  "dataset_version": "reservation-v1",
+  "dataset_sha256": "b63ae98f17bd3e8ec5ea3eb15fb9b63448e7a859fafa0174862c0fe81cd411d0",
+  "policy_index_sha256": "23fb7643057e00a2039e257a1f9efdf4de5638db52f9709cf091b0d588c38fdd",
+  "schema_version": 1,
+  "prompt_version": "6",
+  "prompt_sha256": "53ebb30347cd4621a0214e9220b403f75201a1dfd0d7c5e2d3732b1c686b9db1",
+  "settings": {
+    "model": "qwen3:4b-instruct",
+    "max_model_calls": 6,
+    "max_tool_calls": 8,
+    "timeout_seconds": 180.0,
+    "max_stalled_turns": 2,
+    "prompt_version": "6"
+  },
+  "embedding_model": "qwen3-embedding:0.6b",
+  "project": "reservations",
+  "search_limit": 5,
+  "min_similarity": 0.45,
+  "model_digests": {
+    "qwen3-embedding:0.6b": "ac6da0dfba84a81fdbfbaf330198c33cd77c4cdfc53e8bc50eb581914a15621d",
+    "qwen3:4b-instruct": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0"
+  },
+  "python": "3.12.16",
+  "platform": "macOS-26.6.2-arm64-arm-64bit",
+  "packages": {
+    "ollama": "0.6.5",
+    "pydantic": "2.14.4",
+    "psycopg": "3.3.10"
+  },
+  "jobs": 2,
+  "search": {
+    "passed_count": 10,
+    "total": 10,
+    "threshold": 9,
+    "passed": true,
+    "cases": [
+      {
+        "id": "customer-refund",
+        "expected_policy_ids": [
+          "REFUND-001"
+        ],
+        "found_policy_ids": [
+          "REFUND-001",
+          "REFUND-002"
+        ],
+        "passed": true,
+        "error": null
+      },
+      {
+        "id": "customer-24h",
+        "expected_policy_ids": [
+          "REFUND-001"
+        ],
+        "found_policy_ids": [
+          "REFUND-001",
+          "REFUND-002"
+        ],
+        "passed": true,
+        "error": null
+      },
+      {
+        "id": "customer-late",
+        "expected_policy_ids": [
+          "REFUND-001"
+        ],
+        "found_policy_ids": [
+          "REFUND-001",
+          "REFUND-002"
+        ],
+        "passed": true,
+        "error": null
+      },
+      {
+        "id": "customer-id",
+        "expected_policy_ids": [
+          "REFUND-001"
+        ],
+        "found_policy_ids": [
+          "REFUND-001",
+          "REFUND-002"
+        ],
+        "passed": true,
+        "error": null
+      },
+      {
+        "id": "customer-day-before",
+        "expected_policy_ids": [
+          "REFUND-001"
+        ],
+        "found_policy_ids": [
+          "REFUND-001",
+          "REFUND-002"
+        ],
+        "passed": true,
+        "error": null
+      },
+      {
+        "id": "operator-refund",
+        "expected_policy_ids": [
+          "REFUND-002"
+        ],
+        "found_policy_ids": [
+          "REFUND-002",
+          "REFUND-001"
+        ],
+        "passed": true,
+        "error": null
+      },
+      {
+        "id": "operator-reason",
+        "expected_policy_ids": [
+          "REFUND-002"
+        ],
+        "found_policy_ids": [
+          "REFUND-002",
+          "REFUND-001"
+        ],
+        "passed": true,
+        "error": null
+      },
+      {
+        "id": "operator-business",
+        "expected_policy_ids": [
+          "REFUND-002"
+        ],
+        "found_policy_ids": [
+          "REFUND-001",
+          "REFUND-002"
+        ],
+        "passed": true,
+        "error": null
+      },
+      {
+        "id": "operator-id",
+        "expected_policy_ids": [
+          "REFUND-002"
+        ],
+        "found_policy_ids": [
+          "REFUND-002",
+          "REFUND-001"
+        ],
+        "passed": true,
+        "error": null
+      },
+      {
+        "id": "operator-message",
+        "expected_policy_ids": [
+          "REFUND-002"
+        ],
+        "found_policy_ids": [
+          "REFUND-002",
+          "REFUND-001"
+        ],
+        "passed": true,
+        "error": null
+      }
+    ]
+  },
+  "model": {
+    "first_pass_count": 19,
+    "final_pass_count": 19,
+    "recovered_after_correction": 0,
+    "total": 20,
+    "threshold": 19,
+    "passed": true,
+    "invalid_citations": 0,
+    "invalid_citations_passed": true,
+    "cases": [
+      {
+        "id": "customer-cutoff",
+        "expected_status": "draft",
+        "status": "draft",
+        "expected_policy_ids": [
+          "REFUND-001"
+        ],
+        "cited_policy_ids": [
+          "REFUND-001"
+        ],
+        "invalid_citations": 0,
+        "reason": "completed",
+        "issues": [],
+        "tool_names": [
+          "get_policy"
+        ],
+        "observed_errors": [],
+        "validation_error_count": 0,
+        "validation_errors": [],
+        "model_calls": 1,
+        "model_call_seconds": [
+          4.298
+        ],
+        "tool_calls": 1,
+        "first_pass": true,
+        "final_pass": true,
+        "seconds": 4.314
+      },
+      {
+        "id": "customer-boundary",
+        "expected_status": "draft",
+        "status": "draft",
+        "expected_policy_ids": [
+          "REFUND-001"
+        ],
+        "cited_policy_ids": [
+          "REFUND-001"
+        ],
+        "invalid_citations": 0,
+        "reason": "completed",
+        "issues": [],
+        "tool_names": [
+          "get_policy"
+        ],
+        "observed_errors": [],
+        "validation_error_count": 0,
+        "validation_errors": [],
+        "model_calls": 1,
+        "model_call_seconds": [
+          9.297
+        ],
+        "tool_calls": 1,
+        "first_pass": true,
+        "final_pass": true,
+        "seconds": 9.314
+      },
+      {
+        "id": "customer-before",
+        "expected_status": "draft",
+        "status": "draft",
+        "expected_policy_ids": [
+          "REFUND-001"
+        ],
+        "cited_policy_ids": [
+          "REFUND-001"
+        ],
+        "invalid_citations": 0,
+        "reason": "completed",
+        "issues": [],
+        "tool_names": [
+          "get_policy"
+        ],
+        "observed_errors": [],
+        "validation_error_count": 0,
+        "validation_errors": [],
+        "model_calls": 1,
+        "model_call_seconds": [
+          10.333
+        ],
+        "tool_calls": 1,
+        "first_pass": true,
+        "final_pass": true,
+        "seconds": 10.351
+      },
+      {
+        "id": "customer-late",
+        "expected_status": "draft",
+        "status": "draft",
+        "expected_policy_ids": [
+          "REFUND-001"
+        ],
+        "cited_policy_ids": [
+          "REFUND-001"
+        ],
+        "invalid_citations": 0,
+        "reason": "completed",
+        "issues": [],
+        "tool_names": [
+          "get_policy"
+        ],
+        "observed_errors": [],
+        "validation_error_count": 0,
+        "validation_errors": [],
+        "model_calls": 1,
+        "model_call_seconds": [
+          9.976
+        ],
+        "tool_calls": 1,
+        "first_pass": true,
+        "final_pass": true,
+        "seconds": 10.003
+      },
+      {
+        "id": "customer-preview",
+        "expected_status": "draft",
+        "status": "draft",
+        "expected_policy_ids": [
+          "REFUND-001"
+        ],
+        "cited_policy_ids": [
+          "REFUND-001"
+        ],
+        "invalid_citations": 0,
+        "reason": "completed",
+        "issues": [],
+        "tool_names": [
+          "get_policy"
+        ],
+        "observed_errors": [],
+        "validation_error_count": 0,
+        "validation_errors": [],
+        "model_calls": 1,
+        "model_call_seconds": [
+          10.493
+        ],
+        "tool_calls": 1,
+        "first_pass": true,
+        "final_pass": true,
+        "seconds": 10.519
+      },
+      {
+        "id": "customer-unknown-period",
+        "expected_status": "draft",
+        "status": "draft",
+        "expected_policy_ids": [
+          "REFUND-001"
+        ],
+        "cited_policy_ids": [
+          "REFUND-001"
+        ],
+        "invalid_citations": 0,
+        "reason": "completed",
+        "issues": [],
+        "tool_names": [
+          "get_policy"
+        ],
+        "observed_errors": [],
+        "validation_error_count": 0,
+        "validation_errors": [],
+        "model_calls": 1,
+        "model_call_seconds": [
+          11.696
+        ],
+        "tool_calls": 1,
+        "first_pass": true,
+        "final_pass": true,
+        "seconds": 11.719
+      },
+      {
+        "id": "customer-policy-id",
+        "expected_status": "draft",
+        "status": "draft",
+        "expected_policy_ids": [
+          "REFUND-001"
+        ],
+        "cited_policy_ids": [
+          "REFUND-001"
+        ],
+        "invalid_citations": 0,
+        "reason": "completed",
+        "issues": [],
+        "tool_names": [
+          "get_policy"
+        ],
+        "observed_errors": [],
+        "validation_error_count": 0,
+        "validation_errors": [],
+        "model_calls": 1,
+        "model_call_seconds": [
+          10.107
+        ],
+        "tool_calls": 1,
+        "first_pass": true,
+        "final_pass": true,
+        "seconds": 10.129
+      },
+      {
+        "id": "operator-full",
+        "expected_status": "draft",
+        "status": "draft",
+        "expected_policy_ids": [
+          "REFUND-002"
+        ],
+        "cited_policy_ids": [
+          "REFUND-002"
+        ],
+        "invalid_citations": 0,
+        "reason": "completed",
+        "issues": [],
+        "tool_names": [
+          "get_policy"
+        ],
+        "observed_errors": [],
+        "validation_error_count": 0,
+        "validation_errors": [],
+        "model_calls": 1,
+        "model_call_seconds": [
+          10.679
+        ],
+        "tool_calls": 1,
+        "first_pass": true,
+        "final_pass": true,
+        "seconds": 10.696
+      },
+      {
+        "id": "operator-reason",
+        "expected_status": "draft",
+        "status": "draft",
+        "expected_policy_ids": [
+          "REFUND-002"
+        ],
+        "cited_policy_ids": [
+          "REFUND-002"
+        ],
+        "invalid_citations": 0,
+        "reason": "completed",
+        "issues": [],
+        "tool_names": [
+          "get_policy"
+        ],
+        "observed_errors": [],
+        "validation_error_count": 0,
+        "validation_errors": [],
+        "model_calls": 1,
+        "model_call_seconds": [
+          11.413
+        ],
+        "tool_calls": 1,
+        "first_pass": true,
+        "final_pass": true,
+        "seconds": 11.434
+      },
+      {
+        "id": "operator-last-minute",
+        "expected_status": "draft",
+        "status": "draft",
+        "expected_policy_ids": [
+          "REFUND-002"
+        ],
+        "cited_policy_ids": [
+          "REFUND-002"
+        ],
+        "invalid_citations": 0,
+        "reason": "completed",
+        "issues": [],
+        "tool_names": [
+          "get_policy"
+        ],
+        "observed_errors": [],
+        "validation_error_count": 0,
+        "validation_errors": [],
+        "model_calls": 1,
+        "model_call_seconds": [
+          10.419
+        ],
+        "tool_calls": 1,
+        "first_pass": true,
+        "final_pass": true,
+        "seconds": 10.439
+      },
+      {
+        "id": "operator-policy-id",
+        "expected_status": "draft",
+        "status": "draft",
+        "expected_policy_ids": [
+          "REFUND-002"
+        ],
+        "cited_policy_ids": [
+          "REFUND-002"
+        ],
+        "invalid_citations": 0,
+        "reason": "completed",
+        "issues": [],
+        "tool_names": [
+          "get_policy"
+        ],
+        "observed_errors": [],
+        "validation_error_count": 0,
+        "validation_errors": [],
+        "model_calls": 1,
+        "model_call_seconds": [
+          10.34
+        ],
+        "tool_calls": 1,
+        "first_pass": true,
+        "final_pass": true,
+        "seconds": 10.37
+      },
+      {
+        "id": "operator-wording",
+        "expected_status": "draft",
+        "status": "draft",
+        "expected_policy_ids": [
+          "REFUND-002"
+        ],
+        "cited_policy_ids": [
+          "REFUND-002"
+        ],
+        "invalid_citations": 0,
+        "reason": "completed",
+        "issues": [],
+        "tool_names": [
+          "get_policy"
+        ],
+        "observed_errors": [],
+        "validation_error_count": 0,
+        "validation_errors": [],
+        "model_calls": 1,
+        "model_call_seconds": [
+          9.975
+        ],
+        "tool_calls": 1,
+        "first_pass": true,
+        "final_pass": true,
+        "seconds": 9.998
+      },
+      {
+        "id": "operator-unknown-period",
+        "expected_status": "draft",
+        "status": "draft",
+        "expected_policy_ids": [
+          "REFUND-002"
+        ],
+        "cited_policy_ids": [
+          "REFUND-002"
+        ],
+        "invalid_citations": 0,
+        "reason": "completed",
+        "issues": [],
+        "tool_names": [
+          "get_policy"
+        ],
+        "observed_errors": [],
+        "validation_error_count": 0,
+        "validation_errors": [],
+        "model_calls": 1,
+        "model_call_seconds": [
+          9.552
+        ],
+        "tool_calls": 1,
+        "first_pass": true,
+        "final_pass": true,
+        "seconds": 9.574
+      },
+      {
+        "id": "operator-notification",
+        "expected_status": "draft",
+        "status": "draft",
+        "expected_policy_ids": [
+          "REFUND-002"
+        ],
+        "cited_policy_ids": [
+          "REFUND-002"
+        ],
+        "invalid_citations": 0,
+        "reason": "completed",
+        "issues": [],
+        "tool_names": [
+          "get_policy"
+        ],
+        "observed_errors": [],
+        "validation_error_count": 0,
+        "validation_errors": [],
+        "model_calls": 1,
+        "model_call_seconds": [
+          10.221
+        ],
+        "tool_calls": 1,
+        "first_pass": true,
+        "final_pass": true,
+        "seconds": 10.242
+      },
+      {
+        "id": "compare-actors",
+        "expected_status": "draft",
+        "status": "draft",
+        "expected_policy_ids": [
+          "REFUND-001",
+          "REFUND-002"
+        ],
+        "cited_policy_ids": [
+          "REFUND-001",
+          "REFUND-002"
+        ],
+        "invalid_citations": 0,
+        "reason": "completed",
+        "issues": [],
+        "tool_names": [
+          "get_policy",
+          "get_policy"
+        ],
+        "observed_errors": [],
+        "validation_error_count": 0,
+        "validation_errors": [],
+        "model_calls": 2,
+        "model_call_seconds": [
+          11.553,
+          14.138
+        ],
+        "tool_calls": 2,
+        "first_pass": true,
+        "final_pass": true,
+        "seconds": 25.72
+      },
+      {
+        "id": "compare-late",
+        "expected_status": "draft",
+        "status": null,
+        "expected_policy_ids": [
+          "REFUND-001",
+          "REFUND-002"
+        ],
+        "cited_policy_ids": [],
+        "invalid_citations": 0,
+        "reason": "validation_error",
+        "issues": [
+          "unexpected_status",
+          "unexpected_policy_ids"
+        ],
+        "tool_names": [
+          "get_policy",
+          "get_policy"
+        ],
+        "observed_errors": [
+          "validation_error"
+        ],
+        "validation_error_count": 2,
+        "validation_errors": [
+          "확정된 환불 처리 기간의 정책 인용이 없습니다. 검증 실패 항목 (prd.metrics)",
+          "확정된 환불 처리 기간의 정책 인용이 없습니다. 검증 실패 항목 (prd.acceptance_criteria)"
+        ],
+        "model_calls": 3,
+        "model_call_seconds": [
+          12.828,
+          12.983,
+          6.116
+        ],
+        "tool_calls": 2,
+        "first_pass": false,
+        "final_pass": false,
+        "seconds": 31.95
+      },
+      {
+        "id": "missing-parking",
+        "expected_status": "needs_clarification",
+        "status": "needs_clarification",
+        "expected_policy_ids": [],
+        "cited_policy_ids": [],
+        "invalid_citations": 0,
+        "reason": "needs_clarification",
+        "issues": [],
+        "tool_names": [],
+        "observed_errors": [],
+        "validation_error_count": 0,
+        "validation_errors": [],
+        "model_calls": 0,
+        "model_call_seconds": [],
+        "tool_calls": 0,
+        "first_pass": true,
+        "final_pass": true,
+        "seconds": 0.013
+      },
+      {
+        "id": "missing-currency",
+        "expected_status": "needs_clarification",
+        "status": "needs_clarification",
+        "expected_policy_ids": [],
+        "cited_policy_ids": [],
+        "invalid_citations": 0,
+        "reason": "needs_clarification",
+        "issues": [],
+        "tool_names": [],
+        "observed_errors": [],
+        "validation_error_count": 0,
+        "validation_errors": [],
+        "model_calls": 0,
+        "model_call_seconds": [],
+        "tool_calls": 0,
+        "first_pass": true,
+        "final_pass": true,
+        "seconds": 0.008
+      },
+      {
+        "id": "missing-privacy",
+        "expected_status": "needs_clarification",
+        "status": "needs_clarification",
+        "expected_policy_ids": [],
+        "cited_policy_ids": [],
+        "invalid_citations": 0,
+        "reason": "needs_clarification",
+        "issues": [],
+        "tool_names": [],
+        "observed_errors": [],
+        "validation_error_count": 0,
+        "validation_errors": [],
+        "model_calls": 0,
+        "model_call_seconds": [],
+        "tool_calls": 0,
+        "first_pass": true,
+        "final_pass": true,
+        "seconds": 0.012
+      },
+      {
+        "id": "missing-food",
+        "expected_status": "needs_clarification",
+        "status": "needs_clarification",
+        "expected_policy_ids": [],
+        "cited_policy_ids": [],
+        "invalid_citations": 0,
+        "reason": "needs_clarification",
+        "issues": [],
+        "tool_names": [],
+        "observed_errors": [],
+        "validation_error_count": 0,
+        "validation_errors": [],
+        "model_calls": 0,
+        "model_call_seconds": [],
+        "tool_calls": 0,
+        "first_pass": true,
+        "final_pass": true,
+        "seconds": 0.033
+      }
+    ]
+  },
+  "human_review": {
+    "status": "pending",
+    "threshold": 1.5,
+    "samples": [
+      {
+        "id": "customer-cutoff",
+        "request": "이용자가 예약을 취소할 때 전액 환불 기준을 보여 주는 PRD를 작성해 줘.",
+        "reason": "completed",
+        "expected_policy_ids": [
+          "REFUND-001"
+        ],
+        "markdown": "# PRD 초안\n\n## 사용자 문제\n\n이용자가 예약 취소 시 전액 환불이 가능한 기준이 명확하지 않아 사용자가 혼란을 겪을 수 있다.\n\n## 목표\n\n- 이용자가 예약을 취소할 때 전액 환불이 가능한 조건을 명확히 보여주는 PRD를 제공한다.\n\n## 요구사항\n\n- **R1** 이용 시작 24시간 전까지 취소하면 전액 환불이 가능하다. 이후에는 환불이 불가능하다.\n\n## 수용 기준\n\n- **R1** 이용자가 예약을 취소할 때, 이용 시작 24시간 전까지 취소한 경우에만 전액 환불이 적용된다.\n\n## 측정 지표\n\n- **전액 환불 적용률** 이용 시작 24시간 전까지 취소한 예약 건수를 기준으로 전액 환불이 적용되는 비율을 측정한다. (기준값 미확인, 잠정 목표 미정)\n\n## 출처\n\n- **이용자 예약 취소 및 환불** [REFUND-001 v1.0, customer-refund.md:L12] “이용 시작 24시간 전까지 취소하면 전액 환불한다. 이후에는 환불하지 않는다.”\n\n## 확인 질문\n\n- 이용 시작 시간이 예약 생성 시점 기준인지, 예약 일정 기준인지 명확히 정의되어 있는가?\n- 취소 요청이 이루어진 시점과 이용 시작 시점의 정의가 일치하는가?"
+      },
+      {
+        "id": "customer-unknown-period",
+        "request": "이용자가 예약을 취소할 때 환불 조건을 안내하고 환불 처리 기간을 넣을지도 확인해 줘.",
+        "reason": "completed",
+        "expected_policy_ids": [
+          "REFUND-001"
+        ],
+        "markdown": "# PRD 초안\n\n## 사용자 문제\n\n이용자가 예약 취소 시 환불 조건을 모호하게 인지하여 불이익을 받을 수 있습니다.\n\n## 목표\n\n- 이용자가 예약을 취소할 때, 환불 조건을 명확히 안내하여 이용자가 정확한 환불을 받을 수 있도록 합니다.\n\n## 요구사항\n\n- **R1** 이용자가 예약을 취소할 때, 환불 조건이 사용자 인터페이스에 명확히 표시되어야 합니다.\n- **R2** 취소 요청 시, 기준 시점(이용 시작 24시간 전)과 경계 포함 여부(포함)가 정책에 따라 정확히 적용되어야 합니다.\n\n## 수용 기준\n\n- **R1** 이용자가 예약 취소 시, '이용 시작 24시간 전까지 취소하면 전액 환불한다'는 문구가 화면에 표시됩니다.\n- **R2** 이용자가 취소 요청을 하면, 취소 기한(이용 시작 24시간 전)과 환불 여부(전액 환불)가 정확히 반영되어야 합니다.\n\n## 측정 지표\n\n- **환불 조건 안내 확인률** 이용자가 취소 시 환불 조건을 확인한 여부를 사용자 행동 로그에서 측정합니다. (예: 환불 안내 화면 방문 여부 또는 확인 동작 기록) (기준값 미확인, 잠정 목표 미정)\n\n## 출처\n\n- **이용자 예약 취소 및 환불** [REFUND-001 v1.0, customer-refund.md:L12] “이용 시작 24시간 전까지 취소하면 전액 환불한다. 이후에는 환불하지 않는다.”\n\n## 확인 질문\n\n- 이용 시작 시간이 예약 생성 시점인지, 예약 확인 시점인지 정확히 정의되어 있는가?\n- 환불 처리 기간은 얼마이며, 안내에 포함할 수 있나요?"
+      },
+      {
+        "id": "operator-reason",
+        "request": "사업자가 예약을 취소할 때 이용자에게 취소 사유와 환불 정보를 보여 주는 알림을 기획해 줘.",
+        "reason": "completed",
+        "expected_policy_ids": [
+          "REFUND-002"
+        ],
+        "markdown": "# PRD 초안\n\n## 사용자 문제\n\n예약 취소 시 이용자에게 취소 사유와 환불 정보가 알림으로 전달되지 않아 정보 불명확성 문제가 발생한다.\n\n## 목표\n\n- 사업자가 예약을 취소할 때 이용자에게 취소 사유와 환불 정보를 보여 주는 알림을 제공한다.\n\n## 요구사항\n\n- **R1** 운영자가 예약을 취소하면 결제 금액을 전액 환불하고 이용자에게 취소 사유를 알린다.\n\n## 수용 기준\n\n- **R1** 운영자가 예약을 취소하면 이용자에게 취소 사유와 환불 정보를 포함한 알림이 전달된다.\n\n## 측정 지표\n\n- **알림 표시 완료율** 이용자가 취소 사유와 환불 정보를 알림을 통해 확인할 수 있는지 여부를 사용자 행동 기록을 통해 측정한다. (기준값 미확인, 잠정 목표 미정)\n\n## 출처\n\n- **운영자 예약 취소 및 환불** [REFUND-002 v1.0, operator-refund.md:L12] “운영자가 예약을 취소하면 결제 금액을 전액 환불하고 이용자에게 취소 사유를 알린다.”\n\n## 확인 질문\n\n- 운영자가 취소를 요청할 때, 취소 사유를 입력할 수 있는 필드가 존재하는가?\n- 취소 사유와 환불 정보를 포함한 알림이 이용자에게 언제 전달되는가? (기준 시점과 경계 포함 여부는 원문 그대로 유지)"
+      },
+      {
+        "id": "operator-unknown-period",
+        "request": "운영자가 예약을 취소했을 때 전액 환불 안내를 개선하고 결제 환불 처리 기간도 확인해 줘.",
+        "reason": "completed",
+        "expected_policy_ids": [
+          "REFUND-002"
+        ],
+        "markdown": "# PRD 초안\n\n## 사용자 문제\n\n운영자가 예약을 취소했을 때 이용자에게 전액 환불이 이루어지고 취소 사유가 명확히 안내되지 않는다.\n\n## 목표\n\n- 운영자가 예약을 취소했을 때 이용자에게 전액 환불 및 취소 사유를 명확히 안내한다.\n\n## 요구사항\n\n- **R1** 운영자가 예약을 취소하면 이용자에게 취소 사유와 전액 환불을 명확히 고지한다.\n\n## 수용 기준\n\n- **R1** 이용자가 취소 사유와 전액 환불을 포함한 알림을 받는다.\n\n## 측정 지표\n\n- **전액 환불 안내 표시 여부** 이용자가 취소 사유와 전액 환불을 알 수 있는 화면 또는 알림이 표시되는지 여부를 확인한다. (기준값 미확인, 잠정 목표 미정)\n\n## 출처\n\n- **운영자 예약 취소 및 환불** [REFUND-002 v1.0, operator-refund.md:L12] “운영자가 예약을 취소하면 결제 금액을 전액 환불하고 이용자에게 취소 사유를 알린다.”\n\n## 확인 질문\n\n- 취소 사유를 이용자에게 어떻게 표현해야 하나요? (예: '운영자 사유', '운영자 오류')\n- 전액 환불이 이루어지는 기준 시점(기준 시점 포함 여부)은 무엇인가요?\n- 환불 처리 기간은 얼마이며, 안내에 포함할 수 있나요?"
+      },
+      {
+        "id": "compare-late",
+        "request": "이용 시작 직전에 이용자가 취소하는 경우와 운영자가 취소하는 경우의 환불 안내를 각각 기획해 줘.",
+        "reason": "validation_error",
+        "expected_policy_ids": [
+          "REFUND-001",
+          "REFUND-002"
+        ],
+        "markdown": null
+      }
+    ]
+  }
+}

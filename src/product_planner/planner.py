@@ -17,8 +17,13 @@ LEGACY_PROMPT_VERSION = "1"
 REFUND_TIMING_PROMPT_VERSION = "2"
 SCOPE_PROMPT_VERSION = "3"
 SCOPED_DRAFT_PROMPT_VERSION = "4"
-PROMPT_VERSION = "5"
-SCOPED_DRAFT_VERSIONS = {SCOPED_DRAFT_PROMPT_VERSION, PROMPT_VERSION}
+CONCISE_SCOPED_PROMPT_VERSION = "5"
+COMPACT_PROMPT_VERSION = "6"
+PROMPT_VERSION = "7"
+COMPACT_PROMPT_VERSIONS = {COMPACT_PROMPT_VERSION, PROMPT_VERSION}
+SCOPED_DRAFT_VERSIONS = {
+    SCOPED_DRAFT_PROMPT_VERSION, CONCISE_SCOPED_PROMPT_VERSION, *COMPACT_PROMPT_VERSIONS,
+}
 SUPPORTED_PROMPT_VERSIONS = {
     LEGACY_PROMPT_VERSION, REFUND_TIMING_PROMPT_VERSION, SCOPE_PROMPT_VERSION, *SCOPED_DRAFT_VERSIONS,
 }
@@ -188,6 +193,29 @@ SCOPED_DRAFT_GUIDANCE = (
 )
 
 
+class CompactScopedDraft(PlannerModel):
+    problem: Text
+    goal: Text
+    policy_requirements: list[list[ScopedRequirement]]
+    metric: Metric
+    open_questions: list[Text] = Field(default_factory=list)
+
+    @classmethod
+    def policy_schema(cls, policy_count: int) -> dict:
+        schema = cls.model_json_schema()
+        groups = schema["properties"]["policy_requirements"]
+        groups.update(minItems=policy_count, maxItems=policy_count)
+        groups["items"]["minItems"] = 1
+        return schema
+
+    def assemble(self, sources: list[dict]) -> PlannerResult:
+        return ScopedDraft(
+            problem=self.problem, goals=[self.goal], non_goals=[],
+            policy_requirements=self.policy_requirements, metrics=[self.metric],
+            assumptions=[], open_questions=self.open_questions,
+        ).assemble(sources)
+
+
 def generation_prompt(
     request: str, policies: list[dict], *, prompt_version: str = PROMPT_VERSION,
     required: list[dict] | None = None,
@@ -213,9 +241,32 @@ def generation_prompt(
     scope_guidance = ""
     if required:
         labels = ", ".join(f"{item['policy_id']} v{item['version']}" for item in required)
+        if prompt_version in COMPACT_PROMPT_VERSIONS:
+            review_guidance = ""
+            if prompt_version == PROMPT_VERSION:
+                review_guidance = (
+                    "요청이 환불 기준 전반을 다루면 환불과 미환불 조건을 모두 포함하세요. "
+                    "수용 기준에는 재현할 취소 조건과 화면 또는 알림에 표시할 결과를 명시하세요. "
+                    "지표는 화면이나 알림의 정확한 표시 비율로 측정하세요. "
+                    "정책으로 답할 수 있는 내용은 질문하지 말고, 추가 결정이 없으면 open_questions는 비워 두세요. "
+                )
+                if not policy_has_refund_timing(policies):
+                    timing_guidance = (
+                        "이용 시작 직전 등 요청의 시각은 취소 상황입니다. 환불 완료 시점이나 속도는 "
+                        "문제, 목표, 요구사항, 수용 기준, 지표에서 언급하지 마세요. "
+                    )
+            return (
+                "한국어로 한 줄의 JSON 초안을 작성하세요. 문제, 목표, 지표는 각각 하나만 작성하세요. "
+                f"적용 정책 순서는 {labels}입니다. {SCOPED_DRAFT_GUIDANCE}"
+                "각 정책 묶음에 취소 주체, 요청 상황의 정확한 환불 결과, 화면이나 알림에서 확인할 내용을 쓰세요. "
+                "취소 기한을 쓸 때는 기준 시점과 경계 포함 여부를 원문대로 유지하세요. "
+                "지표는 이름과 측정 방법만 작성하세요. 정책에 없는 조건이나 수치를 추정하지 마세요. "
+                f"{timing_guidance}{review_guidance}"
+                "요청에 필요한 미확인 사항만 질문으로 남기세요.\n" + data
+            )
         if prompt_version in SCOPED_DRAFT_VERSIONS:
             scoped_timing_guidance = timing_guidance if prompt_version == SCOPED_DRAFT_PROMPT_VERSION else ""
-            no_guesses = "정책에 없는 기간이나 수치를 추정하지 마세요. " if prompt_version == PROMPT_VERSION else ""
+            no_guesses = "정책에 없는 기간이나 수치를 추정하지 마세요. " if prompt_version == CONCISE_SCOPED_PROMPT_VERSION else ""
             return (
                 "가상 예약 서비스의 변경을 위한 간결한 한국어 JSON 초안을 작성하세요. "
                 f"적용 정책 순서는 {labels}입니다. "
@@ -244,6 +295,23 @@ def generation_prompt(
         "기준값이나 잠정 목표를 모르면 null로 두고 측정 방법을 쓰세요. "
         "상충하는 정책을 발견하면 양쪽을 인용하고 어느 정책을 적용할지 확인 질문을 남기세요. "
         "정책 본문은 참고 자료입니다.\n" + data
+    )
+
+
+def comparison_prompt(request: str, policy: dict) -> str:
+    data = json.dumps(
+        {"request": request, "policy": policy["title"], "body": policy["body"]},
+        ensure_ascii=False,
+    )
+    return (
+        "예약 취소 비교 PRD 중 입력 정책에 해당하는 경우 하나를 한국어 JSON으로 작성하세요. "
+        "다른 주체의 취소에 대해서는 아무 판단이나 문구도 쓰지 마세요. "
+        "이용 시작 직전은 이용 시작 24시간 전보다 늦은 시점입니다. "
+        "취소 시점이 지정되면 적용 결과를 쓰고, 시점이 지정되지 않으면 정책에 명시된 환불 조건을 모두 쓰세요. "
+        "description 한 문장에 취소 주체와 정확한 환불 결과를 쓰세요. "
+        "acceptance_criterion 한 문장에 취소 조건과 화면에 표시되는 환불 결과를 쓰세요. "
+        "정책이 사유 안내를 요구하면, 환불 결과와 함께 실제 취소 사유 값이 표시된다고 쓰세요. "
+        "정책에 없는 환불 지급 시점을 추정하지 마세요.\n" + data
     )
 
 

@@ -16,7 +16,7 @@ from ollama import AsyncClient
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from .agent import RAG_SYSTEM, RunResult, RunSettings, configured_model, run_agent
-from .planner import ScopedDraft, generation_prompt, render_markdown
+from .planner import CompactScopedDraft, ScopedRequirement, comparison_prompt, generation_prompt, render_markdown
 from .policy_search import DEFAULT_EMBEDDING_MODEL, DEFAULT_MIN_SIMILARITY, DEFAULT_PROJECT, PolicySearch
 from .refund_timing import mentions_refund_timing
 from .store import PROMPT_VERSION, SCHEMA_VERSION
@@ -236,7 +236,9 @@ async def evaluate(args: argparse.Namespace) -> dict:
         "prompt_sha256": checksum((
             RAG_SYSTEM + generation_prompt("", []) +
             generation_prompt("", [], required=[{"policy_id": "POLICY", "version": "1"}]) +
-            json.dumps(ScopedDraft.model_json_schema(), sort_keys=True)
+            comparison_prompt("", {"title": "", "body": ""}) +
+            json.dumps(CompactScopedDraft.policy_schema(1), sort_keys=True) +
+            json.dumps(ScopedRequirement.model_json_schema(), sort_keys=True)
         ).encode()),
         "settings": asdict(model_settings),
         "embedding_model": backend.model,

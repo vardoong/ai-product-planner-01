@@ -10,7 +10,7 @@ from product_planner.agent import RunSettings, run_agent
 from product_planner.evaluate import Dataset
 from product_planner.planner import SCOPE_PROMPT_VERSION
 from product_planner.refund_scope import CLARIFY_ACTOR, CLARIFY_POLICY, select_refund_scope
-from test_planner import DRAFT, SCOPED_REQUIREMENT, reply, scoped_reply
+from test_planner import DRAFT, SCOPED_REQUIREMENT, reply
 
 CATALOG = [
     {"policy_id": "REFUND-001", "version": "1.0", "cancellation_actor": "customer"},
@@ -82,12 +82,16 @@ def test_scoped_draft_server_builds_citations_and_links_from_confirmed_policies(
         ]),
     )
     client = Mock(chat=AsyncMock(side_effect=[
-        scoped_reply([SCOPED_REQUIREMENT]),
-        scoped_reply([SCOPED_REQUIREMENT], [SCOPED_REQUIREMENT]),
+        reply("{}"),
+        reply(json.dumps(SCOPED_REQUIREMENT)),
+        reply(json.dumps(SCOPED_REQUIREMENT)),
     ]))
     run = asyncio.run(run_agent(client, request, structured=True, policy_backend=backend))
     assert run.reason == "completed"
     assert len(run.validation_errors) == 1
+    retry = client.chat.await_args.kwargs
+    assert [message["role"] for message in retry["messages"]] == ["user"]
+    assert set(retry["format"]["required"]) == {"description", "acceptance_criterion"}
     assert [citation.policy_id for citation in run.planner_result.evidence] == ["REFUND-001", "REFUND-002"]
     assert [criterion.requirement_id for criterion in run.planner_result.prd.acceptance_criteria] == ["R1", "R2"]
 
