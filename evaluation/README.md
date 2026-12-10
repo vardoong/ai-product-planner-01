@@ -37,7 +37,7 @@ PRD 및 확인 질문 20건, 검색 질의 10건과 사람이 검토할 표본 5
 README의 Markdown 정책 색인 절차를 완료하고 Ollama가 실행 중인 상태에서 실행한다.
 
 ```sh
-.venv/bin/python -m product_planner.evaluate --jobs 2 --output evaluation/initial-baseline.json
+.venv/bin/python -m product_planner.evaluate --jobs 2 --output evaluation/local-run.json
 ```
 
 `--search-only`는 검색 10건만 실행한다. 다른 생성 모델을 비교할 때는 `--model`과
@@ -61,7 +61,7 @@ PLANNER_TEST_DATABASE_URL=postgresql://planner:planner@127.0.0.1:55432/planner \
 
 ```sh
 .venv/bin/python -m product_planner.evaluate \
-  --score-report evaluation/initial-baseline.json \
+  --score-report evaluation/release-baseline.json \
   --human-scores review-scores.json --output scored-baseline.json
 ```
 
@@ -73,3 +73,10 @@ PLANNER_TEST_DATABASE_URL=postgresql://planner:planner@127.0.0.1:55432/planner \
 적용 정책이 정해지면 서버가 인용 원문과 요구사항 ID를 조립한다. 모델은 정책별 요구사항과
 수용 기준을 생성한다. 비교 요청은 정책별 요구사항 묶음이 모두 있어야 통과한다.
 관련 정책이 없거나 취소 주체가 불명확한 요청은 모델을 호출하지 않고 확인 질문을 반환할 수 있다.
+
+[최종 자동 평가](release-baseline.json)는 `qwen3:4b-instruct`, 프롬프트 v5로 실행했다.
+검색은 10/10이었고, 모델 결과는 첫 응답 11/20, 교정 후 12/20이었다.
+타임아웃은 0건이었으며, 실패한 8건은 초안 검증에서 차단됐다. 모델 기준은 19/20이다.
+[사람 검토 표본](review-samples.md) 5건 중 3건은 초안 검증 실패로 검토할 초안이 없다.
+대표 실패에서는 출력 한도에서 JSON이 잘렸다. 한도를 제거한 실험에서 모델 호출 타임아웃이
+반복되어 해당 실험을 중단했고, 위 평가와 일치하는 출력 한도를 유지했다.
