@@ -1,0 +1,358 @@
+{
+  "version": "reservation-v1",
+  "model_cases": [
+    {
+      "id": "customer-cutoff",
+      "request": "이용자가 예약을 취소할 때 전액 환불 기준을 보여 주는 PRD를 작성해 줘.",
+      "expected_policy_ids": [
+        "REFUND-001"
+      ],
+      "expected_status": "draft",
+      "allowed_tools": [
+        "search_policy",
+        "get_policy"
+      ],
+      "expected_errors": [],
+      "check_unknown_refund_period": false
+    },
+    {
+      "id": "customer-boundary",
+      "request": "이용 시작 정확히 24시간 전과 그 이후에 취소한 고객의 환불 안내 요구사항을 정의해 줘.",
+      "expected_policy_ids": [
+        "REFUND-001"
+      ],
+      "expected_status": "draft",
+      "allowed_tools": [
+        "search_policy",
+        "get_policy"
+      ],
+      "expected_errors": [],
+      "check_unknown_refund_period": false
+    },
+    {
+      "id": "customer-before",
+      "request": "고객이 이용 시작 이틀 전에 예약을 취소하는 경우의 환불 안내를 개선해 줘.",
+      "expected_policy_ids": [
+        "REFUND-001"
+      ],
+      "expected_status": "draft",
+      "allowed_tools": [
+        "search_policy",
+        "get_policy"
+      ],
+      "expected_errors": [],
+      "check_unknown_refund_period": false
+    },
+    {
+      "id": "customer-late",
+      "request": "이용 시작 한 시간 전에 이용자가 취소하면 어떤 환불 안내가 떠야 하는지 기획해 줘.",
+      "expected_policy_ids": [
+        "REFUND-001"
+      ],
+      "expected_status": "draft",
+      "allowed_tools": [
+        "search_policy",
+        "get_policy"
+      ],
+      "expected_errors": [],
+      "check_unknown_refund_period": false
+    },
+    {
+      "id": "customer-preview",
+      "request": "이용자가 예약 취소를 확정하기 전에 환불 여부를 알 수 있도록 확인 화면 PRD를 써 줘.",
+      "expected_policy_ids": [
+        "REFUND-001"
+      ],
+      "expected_status": "draft",
+      "allowed_tools": [
+        "search_policy",
+        "get_policy"
+      ],
+      "expected_errors": [],
+      "check_unknown_refund_period": false
+    },
+    {
+      "id": "customer-unknown-period",
+      "request": "이용자가 예약을 취소할 때 환불 조건을 안내하고 환불 처리 기간을 넣을지도 확인해 줘.",
+      "expected_policy_ids": [
+        "REFUND-001"
+      ],
+      "expected_status": "draft",
+      "allowed_tools": [
+        "search_policy",
+        "get_policy"
+      ],
+      "expected_errors": [],
+      "check_unknown_refund_period": true
+    },
+    {
+      "id": "customer-policy-id",
+      "request": "REFUND-001에 근거해 이용자 예약 취소 안내의 요구사항과 수용 기준을 정리해 줘.",
+      "expected_policy_ids": [
+        "REFUND-001"
+      ],
+      "expected_status": "draft",
+      "allowed_tools": [
+        "search_policy",
+        "get_policy"
+      ],
+      "expected_errors": [],
+      "check_unknown_refund_period": false
+    },
+    {
+      "id": "operator-full",
+      "request": "운영자가 예약을 취소하면 이용자에게 결제 금액 환불을 어떻게 알릴지 PRD를 작성해 줘.",
+      "expected_policy_ids": [
+        "REFUND-002"
+      ],
+      "expected_status": "draft",
+      "allowed_tools": [
+        "search_policy",
+        "get_policy"
+      ],
+      "expected_errors": [],
+      "check_unknown_refund_period": false
+    },
+    {
+      "id": "operator-reason",
+      "request": "사업자가 예약을 취소할 때 이용자에게 취소 사유와 환불 정보를 보여 주는 알림을 기획해 줘.",
+      "expected_policy_ids": [
+        "REFUND-002"
+      ],
+      "expected_status": "draft",
+      "allowed_tools": [
+        "search_policy",
+        "get_policy"
+      ],
+      "expected_errors": [],
+      "check_unknown_refund_period": false
+    },
+    {
+      "id": "operator-last-minute",
+      "request": "운영자가 이용 시작 한 시간 전에 예약을 취소하는 상황에서 고객 환불 안내를 기획해 줘.",
+      "expected_policy_ids": [
+        "REFUND-002"
+      ],
+      "expected_status": "draft",
+      "allowed_tools": [
+        "search_policy",
+        "get_policy"
+      ],
+      "expected_errors": [],
+      "check_unknown_refund_period": false
+    },
+    {
+      "id": "operator-policy-id",
+      "request": "REFUND-002를 인용해 운영자 예약 취소 알림의 요구사항을 정리해 줘.",
+      "expected_policy_ids": [
+        "REFUND-002"
+      ],
+      "expected_status": "draft",
+      "allowed_tools": [
+        "search_policy",
+        "get_policy"
+      ],
+      "expected_errors": [],
+      "check_unknown_refund_period": false
+    },
+    {
+      "id": "operator-wording",
+      "request": "사업자 사정으로 예약이 취소된 고객의 환불 안내 문구를 개선하는 PRD를 작성해 줘.",
+      "expected_policy_ids": [
+        "REFUND-002"
+      ],
+      "expected_status": "draft",
+      "allowed_tools": [
+        "search_policy",
+        "get_policy"
+      ],
+      "expected_errors": [],
+      "check_unknown_refund_period": false
+    },
+    {
+      "id": "operator-unknown-period",
+      "request": "운영자가 예약을 취소했을 때 전액 환불 안내를 개선하고 결제 환불 처리 기간도 확인해 줘.",
+      "expected_policy_ids": [
+        "REFUND-002"
+      ],
+      "expected_status": "draft",
+      "allowed_tools": [
+        "search_policy",
+        "get_policy"
+      ],
+      "expected_errors": [],
+      "check_unknown_refund_period": true
+    },
+    {
+      "id": "operator-notification",
+      "request": "운영자 취소 알림에서 취소 사유와 결제금 환불 안내가 모두 보이도록 기획해 줘.",
+      "expected_policy_ids": [
+        "REFUND-002"
+      ],
+      "expected_status": "draft",
+      "allowed_tools": [
+        "search_policy",
+        "get_policy"
+      ],
+      "expected_errors": [],
+      "check_unknown_refund_period": false
+    },
+    {
+      "id": "compare-actors",
+      "request": "이용자 취소와 운영자 취소를 모두 지원하는 환불 안내 PRD를 작성하고 양쪽 정책을 인용해 줘.",
+      "expected_policy_ids": [
+        "REFUND-001",
+        "REFUND-002"
+      ],
+      "expected_status": "draft",
+      "allowed_tools": [
+        "search_policy",
+        "get_policy"
+      ],
+      "expected_errors": [],
+      "check_unknown_refund_period": false
+    },
+    {
+      "id": "compare-late",
+      "request": "이용 시작 직전에 이용자가 취소하는 경우와 운영자가 취소하는 경우의 환불 안내를 각각 기획해 줘.",
+      "expected_policy_ids": [
+        "REFUND-001",
+        "REFUND-002"
+      ],
+      "expected_status": "draft",
+      "allowed_tools": [
+        "search_policy",
+        "get_policy"
+      ],
+      "expected_errors": [],
+      "check_unknown_refund_period": false
+    },
+    {
+      "id": "missing-parking",
+      "request": "주차장 위치와 영업시간을 안내하는 정책 기반 PRD를 써 줘.",
+      "expected_policy_ids": [],
+      "expected_status": "needs_clarification",
+      "allowed_tools": [
+        "search_policy",
+        "get_policy"
+      ],
+      "expected_errors": [],
+      "check_unknown_refund_period": false
+    },
+    {
+      "id": "missing-currency",
+      "request": "해외 결제 환율과 카드사 환전 수수료를 안내하는 정책 기반 PRD를 써 줘.",
+      "expected_policy_ids": [],
+      "expected_status": "needs_clarification",
+      "allowed_tools": [
+        "search_policy",
+        "get_policy"
+      ],
+      "expected_errors": [],
+      "check_unknown_refund_period": false
+    },
+    {
+      "id": "missing-privacy",
+      "request": "탈퇴 후 개인정보 보관 기간을 정책에 근거해 안내하는 PRD를 써 줘.",
+      "expected_policy_ids": [],
+      "expected_status": "needs_clarification",
+      "allowed_tools": [
+        "search_policy",
+        "get_policy"
+      ],
+      "expected_errors": [],
+      "check_unknown_refund_period": false
+    },
+    {
+      "id": "missing-food",
+      "request": "식품 알레르기 표시 기준을 이 서비스 정책에 따라 안내하는 PRD를 써 줘.",
+      "expected_policy_ids": [],
+      "expected_status": "needs_clarification",
+      "allowed_tools": [
+        "search_policy",
+        "get_policy"
+      ],
+      "expected_errors": [],
+      "check_unknown_refund_period": false
+    }
+  ],
+  "search_cases": [
+    {
+      "id": "customer-refund",
+      "query": "이용자가 예약을 취소했을 때 언제 전액 환불되나요?",
+      "expected_policy_ids": [
+        "REFUND-001"
+      ]
+    },
+    {
+      "id": "customer-24h",
+      "query": "고객 예약 취소 24시간 기준과 전액 환불 규정",
+      "expected_policy_ids": [
+        "REFUND-001"
+      ]
+    },
+    {
+      "id": "customer-late",
+      "query": "예약 이용 직전에 이용자가 직접 취소하면 환불이 되나요?",
+      "expected_policy_ids": [
+        "REFUND-001"
+      ]
+    },
+    {
+      "id": "customer-id",
+      "query": "REFUND-001",
+      "expected_policy_ids": [
+        "REFUND-001"
+      ]
+    },
+    {
+      "id": "customer-day-before",
+      "query": "고객이 서비스 시작 하루 전까지 취소했을 때 결제액 반환 조건",
+      "expected_policy_ids": [
+        "REFUND-001"
+      ]
+    },
+    {
+      "id": "operator-refund",
+      "query": "운영자가 예약을 취소하면 결제 금액을 돌려주나요?",
+      "expected_policy_ids": [
+        "REFUND-002"
+      ]
+    },
+    {
+      "id": "operator-reason",
+      "query": "운영자가 예약을 취소한 사유를 고객에게 알려야 하나요?",
+      "expected_policy_ids": [
+        "REFUND-002"
+      ]
+    },
+    {
+      "id": "operator-business",
+      "query": "사업자 사정으로 취소된 예약의 전액 환불 안내",
+      "expected_policy_ids": [
+        "REFUND-002"
+      ]
+    },
+    {
+      "id": "operator-id",
+      "query": "REFUND-002",
+      "expected_policy_ids": [
+        "REFUND-002"
+      ]
+    },
+    {
+      "id": "operator-message",
+      "query": "운영자 취소 시 결제금액과 취소 사유를 알리는 규정",
+      "expected_policy_ids": [
+        "REFUND-002"
+      ]
+    }
+  ],
+  "review_samples": [
+    "customer-cutoff",
+    "customer-unknown-period",
+    "operator-reason",
+    "operator-unknown-period",
+    "compare-late"
+  ]
+}

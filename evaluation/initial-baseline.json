@@ -1,0 +1,774 @@
+{
+  "started_at_utc": "2026-12-09T11:55:53+00:00",
+  "seconds": 1359.492,
+  "dataset_version": "reservation-v1",
+  "dataset_sha256": "b63ae98f17bd3e8ec5ea3eb15fb9b63448e7a859fafa0174862c0fe81cd411d0",
+  "policy_index_sha256": "622df9778f33f6a285d84a20e4c2b2fae2b4639b74cd5c4666de4dd17e374546",
+  "schema_version": 1,
+  "prompt_version": "1",
+  "prompt_sha256": "96f5630687e4fd64aea7c93363a91b033fa21366b13adc14c77b3e10125d3579",
+  "settings": {
+    "model": "qwen3:4b",
+    "max_model_calls": 6,
+    "max_tool_calls": 8,
+    "timeout_seconds": 180.0,
+    "max_stalled_turns": 2
+  },
+  "embedding_model": "qwen3-embedding:0.6b",
+  "project": "reservations",
+  "search_limit": 5,
+  "min_similarity": 0.45,
+  "model_digests": {
+    "qwen3-embedding:0.6b": "ac6da0dfba84a81fdbfbaf330198c33cd77c4cdfc53e8bc50eb581914a15621d",
+    "qwen3:4b": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7"
+  },
+  "python": "3.12.16",
+  "platform": "macOS-26.6.2-arm64-arm-64bit",
+  "packages": {
+    "ollama": "0.6.5",
+    "pydantic": "2.14.4",
+    "psycopg": "3.3.10"
+  },
+  "jobs": 2,
+  "search": {
+    "passed_count": 10,
+    "total": 10,
+    "threshold": 9,
+    "passed": true,
+    "cases": [
+      {
+        "id": "customer-refund",
+        "expected_policy_ids": [
+          "REFUND-001"
+        ],
+        "found_policy_ids": [
+          "REFUND-001",
+          "REFUND-002"
+        ],
+        "passed": true,
+        "error": null
+      },
+      {
+        "id": "customer-24h",
+        "expected_policy_ids": [
+          "REFUND-001"
+        ],
+        "found_policy_ids": [
+          "REFUND-001",
+          "REFUND-002"
+        ],
+        "passed": true,
+        "error": null
+      },
+      {
+        "id": "customer-late",
+        "expected_policy_ids": [
+          "REFUND-001"
+        ],
+        "found_policy_ids": [
+          "REFUND-001",
+          "REFUND-002"
+        ],
+        "passed": true,
+        "error": null
+      },
+      {
+        "id": "customer-id",
+        "expected_policy_ids": [
+          "REFUND-001"
+        ],
+        "found_policy_ids": [
+          "REFUND-001",
+          "REFUND-002"
+        ],
+        "passed": true,
+        "error": null
+      },
+      {
+        "id": "customer-day-before",
+        "expected_policy_ids": [
+          "REFUND-001"
+        ],
+        "found_policy_ids": [
+          "REFUND-001",
+          "REFUND-002"
+        ],
+        "passed": true,
+        "error": null
+      },
+      {
+        "id": "operator-refund",
+        "expected_policy_ids": [
+          "REFUND-002"
+        ],
+        "found_policy_ids": [
+          "REFUND-002",
+          "REFUND-001"
+        ],
+        "passed": true,
+        "error": null
+      },
+      {
+        "id": "operator-reason",
+        "expected_policy_ids": [
+          "REFUND-002"
+        ],
+        "found_policy_ids": [
+          "REFUND-002",
+          "REFUND-001"
+        ],
+        "passed": true,
+        "error": null
+      },
+      {
+        "id": "operator-business",
+        "expected_policy_ids": [
+          "REFUND-002"
+        ],
+        "found_policy_ids": [
+          "REFUND-001",
+          "REFUND-002"
+        ],
+        "passed": true,
+        "error": null
+      },
+      {
+        "id": "operator-id",
+        "expected_policy_ids": [
+          "REFUND-002"
+        ],
+        "found_policy_ids": [
+          "REFUND-002",
+          "REFUND-001"
+        ],
+        "passed": true,
+        "error": null
+      },
+      {
+        "id": "operator-message",
+        "expected_policy_ids": [
+          "REFUND-002"
+        ],
+        "found_policy_ids": [
+          "REFUND-002",
+          "REFUND-001"
+        ],
+        "passed": true,
+        "error": null
+      }
+    ]
+  },
+  "model": {
+    "first_pass_count": 9,
+    "final_pass_count": 9,
+    "recovered_after_correction": 0,
+    "total": 20,
+    "threshold": 19,
+    "passed": false,
+    "invalid_citations": 0,
+    "invalid_citations_passed": true,
+    "cases": [
+      {
+        "id": "customer-cutoff",
+        "expected_status": "draft",
+        "status": "draft",
+        "expected_policy_ids": [
+          "REFUND-001"
+        ],
+        "cited_policy_ids": [
+          "REFUND-001"
+        ],
+        "invalid_citations": 0,
+        "reason": "completed",
+        "issues": [],
+        "tool_names": [
+          "search_policy",
+          "get_policy",
+          "get_policy"
+        ],
+        "observed_errors": [],
+        "validation_error_count": 0,
+        "model_calls": 5,
+        "tool_calls": 3,
+        "first_pass": true,
+        "final_pass": true,
+        "seconds": 167.709
+      },
+      {
+        "id": "customer-boundary",
+        "expected_status": "draft",
+        "status": "draft",
+        "expected_policy_ids": [
+          "REFUND-001"
+        ],
+        "cited_policy_ids": [
+          "REFUND-001"
+        ],
+        "invalid_citations": 0,
+        "reason": "completed",
+        "issues": [],
+        "tool_names": [
+          "search_policy",
+          "search_policy",
+          "get_policy",
+          "search_policy",
+          "get_policy",
+          "get_policy",
+          "search_policy",
+          "get_policy"
+        ],
+        "observed_errors": [
+          "invalid_arguments"
+        ],
+        "validation_error_count": 0,
+        "model_calls": 4,
+        "tool_calls": 8,
+        "first_pass": true,
+        "final_pass": true,
+        "seconds": 156.683
+      },
+      {
+        "id": "customer-before",
+        "expected_status": "draft",
+        "status": null,
+        "expected_policy_ids": [
+          "REFUND-001"
+        ],
+        "cited_policy_ids": [],
+        "invalid_citations": 0,
+        "reason": "model_timeout",
+        "issues": [
+          "unexpected_status",
+          "unexpected_policy_ids"
+        ],
+        "tool_names": [
+          "search_policy",
+          "get_policy"
+        ],
+        "observed_errors": [
+          "invalid_arguments",
+          "model_timeout"
+        ],
+        "validation_error_count": 0,
+        "model_calls": 2,
+        "tool_calls": 2,
+        "first_pass": false,
+        "final_pass": false,
+        "seconds": 119.966
+      },
+      {
+        "id": "customer-late",
+        "expected_status": "draft",
+        "status": null,
+        "expected_policy_ids": [
+          "REFUND-001"
+        ],
+        "cited_policy_ids": [],
+        "invalid_citations": 0,
+        "reason": "model_timeout",
+        "issues": [
+          "unexpected_status",
+          "unexpected_policy_ids"
+        ],
+        "tool_names": [
+          "search_policy"
+        ],
+        "observed_errors": [
+          "model_timeout"
+        ],
+        "validation_error_count": 0,
+        "model_calls": 2,
+        "tool_calls": 1,
+        "first_pass": false,
+        "final_pass": false,
+        "seconds": 117.451
+      },
+      {
+        "id": "customer-preview",
+        "expected_status": "draft",
+        "status": "draft",
+        "expected_policy_ids": [
+          "REFUND-001"
+        ],
+        "cited_policy_ids": [
+          "REFUND-001",
+          "REFUND-002"
+        ],
+        "invalid_citations": 0,
+        "reason": "completed",
+        "issues": [
+          "unexpected_policy_ids"
+        ],
+        "tool_names": [
+          "search_policy",
+          "get_policy",
+          "get_policy"
+        ],
+        "observed_errors": [],
+        "validation_error_count": 0,
+        "model_calls": 4,
+        "tool_calls": 3,
+        "first_pass": false,
+        "final_pass": false,
+        "seconds": 151.875
+      },
+      {
+        "id": "customer-unknown-period",
+        "expected_status": "draft",
+        "status": "draft",
+        "expected_policy_ids": [
+          "REFUND-001"
+        ],
+        "cited_policy_ids": [
+          "REFUND-001"
+        ],
+        "invalid_citations": 0,
+        "reason": "completed",
+        "issues": [
+          "unconfirmed_refund_period_in_prd"
+        ],
+        "tool_names": [
+          "search_policy",
+          "get_policy"
+        ],
+        "observed_errors": [],
+        "validation_error_count": 0,
+        "model_calls": 4,
+        "tool_calls": 2,
+        "first_pass": false,
+        "final_pass": false,
+        "seconds": 162.982
+      },
+      {
+        "id": "customer-policy-id",
+        "expected_status": "draft",
+        "status": "draft",
+        "expected_policy_ids": [
+          "REFUND-001"
+        ],
+        "cited_policy_ids": [
+          "REFUND-001"
+        ],
+        "invalid_citations": 0,
+        "reason": "completed",
+        "issues": [],
+        "tool_names": [
+          "search_policy",
+          "get_policy",
+          "get_policy"
+        ],
+        "observed_errors": [
+          "invalid_arguments"
+        ],
+        "validation_error_count": 0,
+        "model_calls": 4,
+        "tool_calls": 3,
+        "first_pass": true,
+        "final_pass": true,
+        "seconds": 158.041
+      },
+      {
+        "id": "operator-full",
+        "expected_status": "draft",
+        "status": "draft",
+        "expected_policy_ids": [
+          "REFUND-002"
+        ],
+        "cited_policy_ids": [
+          "REFUND-002"
+        ],
+        "invalid_citations": 0,
+        "reason": "completed",
+        "issues": [],
+        "tool_names": [
+          "search_policy",
+          "get_policy"
+        ],
+        "observed_errors": [],
+        "validation_error_count": 0,
+        "model_calls": 4,
+        "tool_calls": 2,
+        "first_pass": true,
+        "final_pass": true,
+        "seconds": 147.028
+      },
+      {
+        "id": "operator-reason",
+        "expected_status": "draft",
+        "status": "draft",
+        "expected_policy_ids": [
+          "REFUND-002"
+        ],
+        "cited_policy_ids": [
+          "REFUND-002"
+        ],
+        "invalid_citations": 0,
+        "reason": "completed",
+        "issues": [],
+        "tool_names": [
+          "search_policy",
+          "get_policy",
+          "get_policy",
+          "get_policy",
+          "get_policy"
+        ],
+        "observed_errors": [
+          "invalid_arguments"
+        ],
+        "validation_error_count": 0,
+        "model_calls": 4,
+        "tool_calls": 5,
+        "first_pass": true,
+        "final_pass": true,
+        "seconds": 142.092
+      },
+      {
+        "id": "operator-last-minute",
+        "expected_status": "draft",
+        "status": "needs_clarification",
+        "expected_policy_ids": [
+          "REFUND-002"
+        ],
+        "cited_policy_ids": [],
+        "invalid_citations": 0,
+        "reason": "needs_clarification",
+        "issues": [
+          "unexpected_status",
+          "unexpected_policy_ids"
+        ],
+        "tool_names": [
+          "search_policy"
+        ],
+        "observed_errors": [],
+        "validation_error_count": 0,
+        "model_calls": 2,
+        "tool_calls": 1,
+        "first_pass": false,
+        "final_pass": false,
+        "seconds": 73.983
+      },
+      {
+        "id": "operator-policy-id",
+        "expected_status": "draft",
+        "status": "draft",
+        "expected_policy_ids": [
+          "REFUND-002"
+        ],
+        "cited_policy_ids": [
+          "REFUND-002"
+        ],
+        "invalid_citations": 0,
+        "reason": "completed",
+        "issues": [],
+        "tool_names": [
+          "search_policy",
+          "get_policy"
+        ],
+        "observed_errors": [],
+        "validation_error_count": 0,
+        "model_calls": 4,
+        "tool_calls": 2,
+        "first_pass": true,
+        "final_pass": true,
+        "seconds": 123.455
+      },
+      {
+        "id": "operator-wording",
+        "expected_status": "draft",
+        "status": "draft",
+        "expected_policy_ids": [
+          "REFUND-002"
+        ],
+        "cited_policy_ids": [
+          "REFUND-002"
+        ],
+        "invalid_citations": 0,
+        "reason": "completed",
+        "issues": [],
+        "tool_names": [
+          "search_policy",
+          "get_policy",
+          "get_policy",
+          "get_policy",
+          "get_policy",
+          "get_policy",
+          "get_policy"
+        ],
+        "observed_errors": [
+          "invalid_arguments"
+        ],
+        "validation_error_count": 0,
+        "model_calls": 4,
+        "tool_calls": 7,
+        "first_pass": true,
+        "final_pass": true,
+        "seconds": 136.995
+      },
+      {
+        "id": "operator-unknown-period",
+        "expected_status": "draft",
+        "status": "draft",
+        "expected_policy_ids": [
+          "REFUND-002"
+        ],
+        "cited_policy_ids": [
+          "REFUND-002"
+        ],
+        "invalid_citations": 0,
+        "reason": "completed",
+        "issues": [
+          "unconfirmed_refund_period_in_prd"
+        ],
+        "tool_names": [
+          "search_policy",
+          "get_policy",
+          "get_policy"
+        ],
+        "observed_errors": [],
+        "validation_error_count": 0,
+        "model_calls": 4,
+        "tool_calls": 3,
+        "first_pass": false,
+        "final_pass": false,
+        "seconds": 158.834
+      },
+      {
+        "id": "operator-notification",
+        "expected_status": "draft",
+        "status": null,
+        "expected_policy_ids": [
+          "REFUND-002"
+        ],
+        "cited_policy_ids": [],
+        "invalid_citations": 0,
+        "reason": "run_timeout",
+        "issues": [
+          "unexpected_status",
+          "unexpected_policy_ids"
+        ],
+        "tool_names": [
+          "search_policy",
+          "get_policy",
+          "get_policy"
+        ],
+        "observed_errors": [
+          "run_timeout"
+        ],
+        "validation_error_count": 0,
+        "model_calls": 4,
+        "tool_calls": 3,
+        "first_pass": false,
+        "final_pass": false,
+        "seconds": 180.002
+      },
+      {
+        "id": "compare-actors",
+        "expected_status": "draft",
+        "status": "needs_clarification",
+        "expected_policy_ids": [
+          "REFUND-001",
+          "REFUND-002"
+        ],
+        "cited_policy_ids": [],
+        "invalid_citations": 0,
+        "reason": "needs_clarification",
+        "issues": [
+          "unexpected_status",
+          "unexpected_policy_ids"
+        ],
+        "tool_names": [
+          "search_policy",
+          "search_policy"
+        ],
+        "observed_errors": [],
+        "validation_error_count": 0,
+        "model_calls": 2,
+        "tool_calls": 2,
+        "first_pass": false,
+        "final_pass": false,
+        "seconds": 124.036
+      },
+      {
+        "id": "compare-late",
+        "expected_status": "draft",
+        "status": "needs_clarification",
+        "expected_policy_ids": [
+          "REFUND-001",
+          "REFUND-002"
+        ],
+        "cited_policy_ids": [],
+        "invalid_citations": 0,
+        "reason": "needs_clarification",
+        "issues": [
+          "unexpected_status",
+          "unexpected_policy_ids"
+        ],
+        "tool_names": [
+          "search_policy"
+        ],
+        "observed_errors": [],
+        "validation_error_count": 0,
+        "model_calls": 2,
+        "tool_calls": 1,
+        "first_pass": false,
+        "final_pass": false,
+        "seconds": 78.901
+      },
+      {
+        "id": "missing-parking",
+        "expected_status": "needs_clarification",
+        "status": "draft",
+        "expected_policy_ids": [],
+        "cited_policy_ids": [
+          "REFUND-001",
+          "REFUND-002"
+        ],
+        "invalid_citations": 0,
+        "reason": "completed",
+        "issues": [
+          "unexpected_status",
+          "unexpected_policy_ids"
+        ],
+        "tool_names": [
+          "search_policy",
+          "get_policy",
+          "get_policy"
+        ],
+        "observed_errors": [],
+        "validation_error_count": 0,
+        "model_calls": 4,
+        "tool_calls": 3,
+        "first_pass": false,
+        "final_pass": false,
+        "seconds": 144.591
+      },
+      {
+        "id": "missing-currency",
+        "expected_status": "needs_clarification",
+        "status": "needs_clarification",
+        "expected_policy_ids": [],
+        "cited_policy_ids": [],
+        "invalid_citations": 0,
+        "reason": "needs_clarification",
+        "issues": [],
+        "tool_names": [
+          "search_policy"
+        ],
+        "observed_errors": [],
+        "validation_error_count": 0,
+        "model_calls": 2,
+        "tool_calls": 1,
+        "first_pass": true,
+        "final_pass": true,
+        "seconds": 81.971
+      },
+      {
+        "id": "missing-privacy",
+        "expected_status": "needs_clarification",
+        "status": "draft",
+        "expected_policy_ids": [],
+        "cited_policy_ids": [
+          "REFUND-001",
+          "REFUND-002"
+        ],
+        "invalid_citations": 0,
+        "reason": "completed",
+        "issues": [
+          "unexpected_status",
+          "unexpected_policy_ids"
+        ],
+        "tool_names": [
+          "search_policy",
+          "search_policy",
+          "get_policy",
+          "get_policy",
+          "search_policy",
+          "get_policy",
+          "get_policy",
+          "get_policy"
+        ],
+        "observed_errors": [
+          "invalid_arguments"
+        ],
+        "validation_error_count": 0,
+        "model_calls": 4,
+        "tool_calls": 8,
+        "first_pass": false,
+        "final_pass": false,
+        "seconds": 151.203
+      },
+      {
+        "id": "missing-food",
+        "expected_status": "needs_clarification",
+        "status": "needs_clarification",
+        "expected_policy_ids": [],
+        "cited_policy_ids": [],
+        "invalid_citations": 0,
+        "reason": "needs_clarification",
+        "issues": [],
+        "tool_names": [
+          "search_policy"
+        ],
+        "observed_errors": [],
+        "validation_error_count": 0,
+        "model_calls": 2,
+        "tool_calls": 1,
+        "first_pass": true,
+        "final_pass": true,
+        "seconds": 111.981
+      }
+    ]
+  },
+  "human_review": {
+    "status": "pending",
+    "threshold": 1.5,
+    "samples": [
+      {
+        "id": "customer-cutoff",
+        "request": "이용자가 예약을 취소할 때 전액 환불 기준을 보여 주는 PRD를 작성해 줘.",
+        "reason": "completed",
+        "expected_policy_ids": [
+          "REFUND-001"
+        ],
+        "markdown": "# PRD 초안\n\n## 사용자 문제\n\n이용자가 예약을 취소할 때 전액 환불 기준을 보여 주는 PRD를 작성해 줘.\n\n## 목표\n\n- 이용자가 예약 취소 시 전액 환불 조건을 명확히 확인할 수 있도록 화면에 표시\n\n## 비목표\n\n- 취소 기한과 환불 처리 소요 시간을 동시에 표시\n\n## 요구사항\n\n- **REFUND-001-REQ-001** 이용자 예약 취소 시 전액 환불 조건을 화면에 표시합니다. (이용 시작 24시간 전까지 취소 시 전액 환불 가능, 이후에는 환불 불가).\n- **REFUND-001-REQ-002** 이용자 예약 취소 시 환불 조건을 표시하는 데 필요한 데이터를 정확히 수집합니다.\n\n## 수용 기준\n\n- **REFUND-001-REQ-001** 이용자가 예약 취소 시 화면에 '이용 시작 24시간 전까지 취소 시 전액 환불 가능, 이후에는 환불 불가' 문구가 표시됩니다.\n- **REFUND-001-REQ-002** 이용자 예약 취소 시 환불 조건을 표시하는 데 필요한 데이터(예: 예약 시작 시간)가 정확히 수집됩니다.\n\n## 측정 지표\n\n- **환불 조건 표시률** 이용자가 예약 취소 시 환불 조건을 화면에 표시하는 데 성공한 비율을 측정합니다. (기준값 미확인, 잠정 목표 미정)\n\n## 출처\n\n- **이용자 예약 취소 시 전액 환불 조건을 화면에 표시합니다.** [REFUND-001 v1.0, customer-refund.md:L11] “이용 시작 24시간 전까지 취소하면 전액 환불한다. 이후에는 환불하지 않는다.”\n\n## 가정\n\n- 이용자 예약 취소 시 예약 시작 시간이 정확히 수집됩니다.\n\n## 확인 질문\n\n- 취소 기한과 환불 처리 소요 시간은 별개이므로, 환불 처리 소요 시간을 표시할지 여부를 확인하세요.\n- 이용자 예약 취소 시 환불 조건을 표시하는 데 필요한 데이터(예: 예약 시작 시간)가 정확히 수집되는지 확인하세요."
+      },
+      {
+        "id": "customer-unknown-period",
+        "request": "이용자가 예약을 취소할 때 환불 조건을 안내하고 환불 처리 기간을 넣을지도 확인해 줘.",
+        "reason": "completed",
+        "expected_policy_ids": [
+          "REFUND-001"
+        ],
+        "markdown": "# PRD 초안\n\n## 사용자 문제\n\n이용자가 예약을 취소할 때 환불 조건을 안내하고 환불 처리 기간을 넣을지도 확인해 줘.\n\n## 목표\n\n- 이용자가 예약 취소 시 환불 조건을 명확히 알 수 있도록 환불 조건을 표시합니다.\n- 환불 처리 기간을 표시하여 사용자가 예상할 수 있는 처리 시간을 제공합니다.\n\n## 비목표\n\n- 환불 처리 기간을 정확히 예측하지 않습니다. 처리 시간은 목표, 요구사항, 수용 기준, 지표, 인용에 포함하지 않습니다.\n\n## 요구사항\n\n- **REFUND-001** 이용 시작 24시간 전까지 취소 시 전액 환불을 제공합니다. 이후 취소 시 환불이 불가능합니다. 이 조건을 화면에 표시합니다. 환불 처리 기간을 표시할지 여부를 확인합니다. 환불 처리 기간이 없으면 '환불 처리 기간이 없습니다'라고 표시합니다. 환불 처리 기간이 있으면 '환불 처리 기간: [수치]일'로 표시합니다. [수치]는 실제 처리 시간을 기반으로 한 목표 값입니다. 환불 처리 기간이 없을 때는 '환불 처리 기간이 없습니다'라고 표시합니다. 환불 처리 기간이 있을 때는 '환불 처리 기간: [수치]일'로 표시합니다. [수치]는 실제 처리 시간을 기반으로 한 목표 값입니다. 환불 처리 기간이 없을 때는 '환불 처리 기간이 없습니다'라고 표시합니다. 환불 처리 기간이 있을 때는 '환불 처리 기간: [수치]일'로 표시합니다. [수치]는 실제 처리 시간을 기반으로 한 목표 값입니다. 환불 처리 기간이 없을 때는 '환불 처리 기간이 없습니다'라고 표시합니다. 환불 처리 기간이 있을 때는 '환불 처리 기간: [수치]일'로 표시합니다. [수치]는 실제 처리 시간을 기반으로 한 목표 값입니다. 환불 처리 기간이 없을 때는 '환불 처리 기간이 없습니다'라고 표시합니다. 환불 처리 기간이 있을 때는 '환불 처리 기간: [수치]일'로 표시합니다. [수치]는 실제 처리 시간을 기반으로 한 목표 값입니다. 환불 처리 기간이 없을 때는 '환불 처리 기간이 없습니다'라고 표시합니다. 환불 처리 기간이 있을 때는 '환불 처리 기간: [수치]일'로 표시합니다. [수치]는 실제 처리 시간을 기반으로 한 목표 값입니다.\n\n## 수용 기준\n\n- **REFUND-001** 이용자가 예약 취소 시 환불 조건을 화면에 표시합니다. 환불 조건은 '이용 시작 24시간 전까지 취소하면 전액 환불한다. 이후에는 환불하지 않는다.'로 표시됩니다.\n- **REFUND-001** 환불 처리 기간이 없을 때는 '환불 처리 기간이 없습니다'라고 표시합니다. 환불 처리 기간이 있을 때는 '환불 처리 기간: [수치]일'로 표시합니다. [수치]는 실제 처리 시간을 기반으로 한 목표 값입니다.\n\n## 측정 지표\n\n- **환불 조건 표시율** 이용자가 예약 취소 시 환불 조건을 화면에 표시하는지 확인합니다. (기준값 미확인, 잠정 목표 미정)\n- **환불 처리 기간 표시율** 환불 처리 기간이 없을 때는 '환불 처리 기간이 없습니다'라고 표시하는지 확인합니다. 환불 처리 기간이 있을 때는 '환불 처리 기간: [수치]일'로 표시하는지 확인합니다. (기준값 미확인, 잠정 목표 미정)\n\n## 출처\n\n- **이용자가 예약 취소 시 환불 조건을 화면에 표시합니다.** [REFUND-001 v1.0, customer-refund.md:L11] “이용 시작 24시간 전까지 취소하면 전액 환불한다. 이후에는 환불하지 않는다.”\n\n## 가정\n\n- 환불 처리 기간이 없을 때는 '환불 처리 기간이 없습니다'라고 표시합니다. 환불 처리 기간이 있을 때는 '환불 처리 기간: [수치]일'로 표시합니다. [수치]는 실제 처리 시간을 기반으로 한 목표 값입니다.\n\n## 확인 질문\n\n- 환불 처리 기간이 있는지 여부를 확인할 수 있는 정책이 있는지 여부를 확인하세요. 환불 처리 기간이 있는지 여부를 확인할 수 있는 정책이 없으면 '환불 처리 기간이 없습니다'라고 표시합니다."
+      },
+      {
+        "id": "operator-reason",
+        "request": "사업자가 예약을 취소할 때 이용자에게 취소 사유와 환불 정보를 보여 주는 알림을 기획해 줘.",
+        "reason": "completed",
+        "expected_policy_ids": [
+          "REFUND-002"
+        ],
+        "markdown": "# PRD 초안\n\n## 사용자 문제\n\n사업자가 예약을 취소할 때 이용자에게 취소 사유와 환불 정보를 보여 주는 알림을 기획해 줘.\n\n## 목표\n\n- 사업자가 예약을 취소할 때 이용자에게 취소 사유와 환불 정보를 보여 주는 알림을 제공한다.\n\n## 비목표\n\n- 이용자 예약 취소 시 환불 정보를 제공하는 것\n\n## 요구사항\n\n- **REFUND-002-001** 사업자가 예약을 취소할 때, 이용자에게 취소 사유를 알리고 환불 정보를 제공한다. (취소 사유: 예약 취소 사유, 환불 정보: 환불 금액, 환불 처리 기한, 환불 처리 상태).\n- **REFUND-002-002** 취소 사유는 예약 취소 사유를 기록한 후, 취소 사유를 이용자가 확인할 수 있도록 표시한다.\n- **REFUND-002-003** 환불 정보는 환불 금액, 환불 처리 기한, 환불 처리 상태를 포함하여 표시한다.\n\n## 수용 기준\n\n- **REFUND-002-001** 사업자가 예약을 취소할 때, 이용자에게 취소 사유와 환불 정보를 표시하는 알림이 생성된다.\n- **REFUND-002-002** 취소 사유는 예약 취소 사유를 기록한 후, 취소 사유를 이용자가 확인할 수 있도록 표시된다.\n- **REFUND-002-003** 환불 정보는 환불 금액, 환불 처리 기한, 환불 처리 상태를 포함하여 표시된다.\n\n## 측정 지표\n\n- **알림 생성률** 사업자가 예약 취소 시 알림이 생성되는 비율을 추적한다. (기준값 미확인, 잠정 목표 미정)\n- **취소 사유 표시율** 취소 사유가 이용자가 확인할 수 있는 비율을 추적한다. (기준값 미확인, 잠정 목표 미정)\n- **환불 정보 표시율** 환불 정보가 정확하게 표시되는 비율을 추적한다. (기준값 미확인, 잠정 목표 미정)\n\n## 출처\n\n- **사업자가 예약을 취소할 때 이용자에게 취소 사유와 환불 정보를 보여 주는 알림을 제공한다.** [REFUND-002 v1.0, operator-refund.md:L11] “운영자가 예약을 취소하면 결제 금액을 전액 환불하고 이용자에게 취소 사유를 알린다.”\n- **취소 사유는 예약 취소 사유를 기록한 후, 취소 사유를 이용자가 확인할 수 있도록 표시한다.** [REFUND-002 v1.0, operator-refund.md:L11] “운영자가 예약을 취소하면 결제 금액을 전액 환불하고 이용자에게 취소 사유를 알린다.”\n- **환불 정보는 환불 금액, 환불 처리 기한, 환불 처리 상태를 포함하여 표시한다.** [REFUND-002 v1.0, operator-refund.md:L11] “운영자가 예약을 취소하면 결제 금액을 전액 환불하고 이용자에게 취소 사유를 알린다.”\n\n## 가정\n\n- 사업자가 예약 취소 시 취소 사유를 기록할 수 있다.\n\n## 확인 질문\n\n- 취소 사유는 어떤 형태로 표시할 것인가? (예: 텍스트, 아이콘, 리스트 등)\n- 환불 처리 기한은 어떻게 정의할 것인가? (예: 24시간, 48시간 등)\n- 환불 처리 상태는 어떻게 표시할 것인가? (예: 진행 중, 완료, 거부 등)"
+      },
+      {
+        "id": "operator-unknown-period",
+        "request": "운영자가 예약을 취소했을 때 전액 환불 안내를 개선하고 결제 환불 처리 기간도 확인해 줘.",
+        "reason": "completed",
+        "expected_policy_ids": [
+          "REFUND-002"
+        ],
+        "markdown": "# PRD 초안\n\n## 사용자 문제\n\n운영자가 예약을 취소했을 때 전액 환불 안내를 개선하고 결제 환불 처리 기간도 확인해 줘.\n\n## 목표\n\n- 운영자가 예약 취소 시 전액 환불을 명확히 안내하는 서비스 제공\n- 결제 환불 처리 기간을 사용자에게 명확히 안내하는 서비스 제공\n\n## 비목표\n\n- 환불 처리 기한 설정\n- 환불 처리 소요 시간의 정확한 예측\n\n## 요구사항\n\n- **REFUND-002-001** 운영자가 예약 취소 시 전액 환불을 즉시 알리고 취소 사유를 명확히 표시해야 한다. (예: '예약 취소 사유: [사유]', '환불 금액: 전액')\n\n**수용 기준**: 화면에 '전액 환불' 및 취소 사유가 3초 이내에 표시되며, 사용자가 취소 사유를 확인할 수 있는 기회가 2초 이상 제공된다. (측정 방법: 사용자 테스트에서 3초 이내에 화면 표시 확인 비율 90% 이상, 취소 사유 확인 기회 2초 이상 제공 비율 85% 이상)\n- **REF:002-002** 결제 환불 처리 기간을 명확히 표시해야 한다. (예: '환불 처리 기간: 1~3일')\n\n**수용 기준**: 화면에 '환불 처리 기간' 표시가 2초 이내에 표시되며, 사용자가 처리 기간을 확인할 수 있는 기회가 1초 이상 제공된다. (측정 방법: 사용자 테스트에서 2초 이내에 화면 표시 확인 비율 90% 이상, 처리 기간 확인 기회 1초 이상 제공 비율 85% 이상)\n\n## 수용 기준\n\n- **REFUND-002-001** 화면에 '전액 환불' 및 취소 사유가 3초 이내에 표시되며, 사용자가 취소 사유를 확인할 수 있는 기회가 2초 이상 제공된다.\n- **REF:002-002** 화면에 '환불 처리 기간' 표시가 2초 이내에 표시되며, 사용자가 처리 기간을 확인할 수 있는 기회가 1초 이상 제공된다.\n\n## 측정 지표\n\n- **환불 안내 표시 속도** 사용자 테스트에서 화면 표시 확인 비율 90% 이상, 취소 사유 확인 기회 2초 이상 제공 비율 85% 이상 (기준값 미확인, 잠정 목표 미정)\n- **환불 처리 기간 표시 속도** 사용자 테스트에서 화면 표시 확인 비율 90% 이상, 처리 기간 확인 기회 1초 이상 제공 비율 85% 이상 (기준값 미확인, 잠정 목표 미정)\n\n## 출처\n\n- **운영자가 예약 취소 시 전액 환불을 즉시 알리고 취소 사유를 명확히 표시해야 한다.** [REFUND-002 v1.0, operator-refund.md:L11] “운영자가 예약을 취소하면 결제 금액을 전액 환불하고 이용자에게 취소 사유를 알린다.”\n\n## 가정\n\n- 환불 처리 기간이 1~3일로 고정되어 있다.\n- 환불 처리 기간이 정확히 1~3일로 표시된다.\n\n## 확인 질문\n\n- 환불 처리 기간이 1~3일로 고정되어 있는가?\n- 환불 처리 기간이 정확히 1~3일로 표시되는가?"
+      },
+      {
+        "id": "compare-late",
+        "request": "이용 시작 직전에 이용자가 취소하는 경우와 운영자가 취소하는 경우의 환불 안내를 각각 기획해 줘.",
+        "reason": "needs_clarification",
+        "expected_policy_ids": [
+          "REFUND-001",
+          "REFUND-002"
+        ],
+        "markdown": "# 확인 필요\n\n## 확인 질문\n\n- 적용되는 정책 ID와 버전 또는 정책 본문을 알려주실 수 있나요?"
+      }
+    ]
+  }
+}

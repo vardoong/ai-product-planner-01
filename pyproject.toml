@@ -1,0 +1,25 @@
+[project]
+name = "product-planner"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "ollama>=0.6.5",
+    "pydantic>=2.14.4",
+    "httpx>=0.29.0",
+    "fastapi>=0.166.0",
+    "uvicorn>=0.56.0",
+    "psycopg[binary]>=3.3.10",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=9.2.0"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+
+[tool.setuptools.package-data]
+product_planner = ["migrations/*.sql", "review.html"]

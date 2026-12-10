@@ -1,0 +1,12 @@
+.venv/
+.venv-python313/
+__pycache__/
+
+*.egg-info/
+
+.env
+.env.*
+.pytest_cache/
+review-scores.json
+scored-baseline.json
+refund-run.json
